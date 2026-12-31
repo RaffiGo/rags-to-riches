@@ -4,7 +4,7 @@
 
 **Spielen: https://raffigo.github.io/rags-to-riches/**
 
-Das Originalprogramm läuft unverändert in einer kleinen C64-Nachbildung in JavaScript, die 3D-Ansicht zeichnet nur, was es tut. Zu Beginn wählst du Penner oder Pennerin. Die Steuerung steht unter dem Spielbild. Am Handy erscheint ein Steuerkreuz. Für die 3D-Grafik braucht der Browser WebGL 2.
+Das Originalprogramm läuft in einer kleinen C64-Nachbildung in JavaScript, die 3D-Ansicht zeichnet, was es tut. Zwei Spielregeln sind gegenüber dem Original erleichtert: Räuber kommen etwa halb so oft, und Gegenstände lassen sich aus größerem Abstand aufheben. Zu Beginn wählst du Penner oder Pennerin. Die Steuerung steht unter dem Spielbild. Am Handy erscheint ein Steuerkreuz. Für die 3D-Grafik braucht der Browser WebGL 2.
 
 ## Rechte
 
