@@ -1417,11 +1417,13 @@ const DATA = {"SETUP": "AFx4qUuNEdCpHI0Y0KnAjRbQqcmNEtCpAI0a0Kn/jRnQqQCNINCpC40h
 const F = {}; for (const k in DATA) F[k] = Uint8Array.from(atob(DATA[k]), c => c.charCodeAt(0));
 const $ = i => document.getElementById(i);
 const mem = { get: k => { try { return localStorage.getItem('r2r3d.' + k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem('r2r3d.' + k, v); } catch {} } };
-// Drei gewollte Abweichungen vom Original (sonst laeuft der Code unveraendert):
+// Vier gewollte Abweichungen vom Original (sonst laeuft der Code unveraendert):
 // 1. Raeuber: nur noch 6 statt 24 von 256 Zufallswerten, die uebrigen 18 gehen an Passanten (Polizei und Steuerbeamter bleiben gleich haeufig)
 // 2. Aufheben: klappt 40 statt etwa 16 Pixel links und rechts der Figur
 // 3. Geldscheine: 96 statt 48 von 256 Zufallswerten, dafuer 80 statt 128 fuer Muenzen; Flaschen unveraendert 80
-for (const [ad, old, neu] of [[0x5719, 0xc0, 0xd2], [0x571d, 0xd0, 0xe2], [0x500d, 0xc0, 0x90], [0x5318, 0x7e, 0x61], [0x5320, 0x9e, 0xb2]]) { const f = F.DEMO2, o = ad - (f[0] | f[1] << 8) + 2; if (f[o] === old) f[o] = neu; else console.warn('Anpassung passt nicht', ad.toString(16)); }
+// 4. Steuerbeamter greift nur zu, wenn die Figur auf der Strasse zu sehen ist (Original prueft das nur beim Raeuber): $59E6 ruft eine kleine Pruefung in der Luecke bei $59D2
+for (const [ad, old, neu] of [[0x5719, 0xc0, 0xd2], [0x571d, 0xd0, 0xe2], [0x500d, 0xc0, 0x90], [0x5318, 0x7e, 0x61], [0x5320, 0x9e, 0xb2],
+  ...[0xad, 0x15, 0xd0, 0x29, 0x01, 0xf0, 0x03, 0xad, 0x0c, 0xd0, 0x60].map((b, i) => [0x59d2 + i, 0xea, b]), [0x59e6, 0xad, 0x20], [0x59e7, 0x0c, 0xd2], [0x59e8, 0xd0, 0x59]]) { const f = F.DEMO2, o = ad - (f[0] | f[1] << 8) + 2; if (f[o] === old) f[o] = neu; else console.warn('Anpassung passt nicht', ad.toString(16)); }
 const m = C64(F, F.CHARS, { pal: mem.get('pal') !== '0' });
 
 // Bild: erst ganzzahlig vergroessern, dann glatt einpassen, damit Raster nicht flimmern
