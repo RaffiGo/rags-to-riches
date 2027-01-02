@@ -1634,6 +1634,11 @@ const send = c => { if (wait) m.keys.push(c.charCodeAt(0)); };
 function begin() { audioOn(); if (!title) return; if (saved) resume(); else fresh(); }
 function fresh() { audioOn(); title = false; sure = false; m.start(); }
 function answer(c) { audioOn(); if (party) { if (party.go && c === 'S') endParty(); return; } if (paused) pause(false); if (title) begin(); else send(c); }
+function ready() {
+  const r = m.ram; if (title || party || paused || wait || !(m.day() > 0) || !(r[0xcf20] | r[0xcf21])) return;
+  r.fill(7, 0x2371, 0x2381); r[0xcf1b] = 16; r[0xcf70] = 4; r[0x5243] = 0xb9; r[0x528e] = 0xb8;
+  for (const a of [0x07fc, 0x0bfc]) r[a] = { 0x32: 0xb9, 0x37: 0xb8 }[r[a]] ?? r[a];
+}
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return; audioOn();
   const onBtn = e.target.tagName === 'BUTTON';
@@ -1642,6 +1647,7 @@ addEventListener('keydown', e => {
   if (JOY[e.code]) { e.preventDefault(); if (onBtn) e.target.blur(); if (title) { if (e.code === 'Space' && !e.repeat) begin(); else if (JOY[e.code] & 12) pick(JOY[e.code] === 4 ? 'tramp' : 'trampin'); } else { kbd |= JOY[e.code]; if (!e.repeat) tap(JOY[e.code]); } return; }
   if (e.repeat) return;
   const k = e.key.toUpperCase();
+  if (k === 'C') { ready(); return; }
   if (k === 'P') pause(!paused); else if ('STN'.includes(k)) answer(k); else if (k === 'ENTER') answer(wait === 'over' ? 'N' : 'S');
 });
 addEventListener('keyup', e => { if (JOY[e.code]) { kbd &= ~JOY[e.code]; e.preventDefault(); } });
